@@ -1,0 +1,2 @@
+/* The installer's title (Distribution.xml's <title>DISTRIBUTION_TITLE</title>), in English. */
+"DISTRIBUTION_TITLE" = "Rane SL 4 — Driver for macOS (Apple Silicon & Intel)";

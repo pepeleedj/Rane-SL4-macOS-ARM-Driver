@@ -1,7 +1,9 @@
 #!/bin/bash
 # restartcheck.sh — three streams in a row. Each must start the deep schedule cleanly (no "Failed to
 # claim", no refused enqueues) and find all its loopback clicks, and the driver's host process must
-# survive them all. Works with release and debug builds. Exit status 0 = pass.
+# survive them all. Works with release and debug builds. It measures at the device's rate as it finds it,
+# read once at the start: a rate change during the run isn't followed. Exit status 0 = pass, 1 = fail,
+# 2 = not run (no device, or no driver host): no result either way.
 S=$(dirname "$0")
 B="$S/bin"                                   # built by: make latency
 DEV=${SL_DEVICE:-SL 4}                       # CoreAudio device name (substring)
@@ -10,8 +12,13 @@ LOOP=${SL_LOOP_CH:-1}                        # the looped-back channel: 1 = Deck
 BUNDLE=${SL_DRIVER_BUNDLE:-SL4Device.driver} # the driver's bundle: its host is "Core Audio Driver (<bundle>)"
 start=$(date '+%Y-%m-%d %H:%M:%S')
 fail=0
-# The driver's host process before the streams (a crash in the driver restarts it: driver-host.sh).
-host=$("$S/driver-host.sh" "$BUNDLE") || { echo "FAIL: the driver's host process wasn't found"; fail=1; }
+# The device, and its rate, read once. No device is "not run", not a failure.
+rate=$("$B/setrate" "$DEV" 2>/dev/null | grep -oE '[0-9]{5,6}' | head -1)
+[ -n "$rate" ] || { echo "not run: no \"$DEV\" device (is the box connected, and the driver loaded?)"; exit 2; }
+echo "$DEV at $rate Hz (read once: a rate change during the run isn't followed)"
+# The driver's host process before the streams (a crash in the driver restarts it: driver-host.sh). None
+# means the driver isn't loaded: "not run" too.
+host=$("$S/driver-host.sh" "$BUNDLE") || { echo "not run: the driver's host process wasn't found (is the driver loaded?)"; exit 2; }
 
 # Three streams, each measuring round-trip latency with 4 clicks.
 for i in 1 2 3; do

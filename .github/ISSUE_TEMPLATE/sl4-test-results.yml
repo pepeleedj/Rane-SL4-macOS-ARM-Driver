@@ -1,0 +1,67 @@
+name: SL 4 test results
+description: The results of the test kit (Pruebas-Rane-SL4.command) on your SL 4.
+title: "[Test results] "
+labels: ["test results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. The driver has been tested on one SL 4 only: your results help.
+        How to run the test kit, and what each step finds out: https://github.com/pepeleedj/Rane-SL4-macOS-ARM-Driver/blob/main/docs/COMMUNITY-TESTING.md
+  - type: textarea
+    id: zip
+    attributes:
+      label: The results zip
+      description: Drag rane-sl4-results-<date>.zip from your Desktop into this box.
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Which Mac?
+      options:
+        - Apple silicon (M1, M2, M3, M4...)
+        - Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How is the SL 4 connected to the Mac?
+      options:
+        - Directly
+        - Through a USB hub
+        - Through a dock or adapter
+    validations:
+      required: true
+  - type: dropdown
+    id: socket
+    attributes:
+      label: Which USB socket?
+      options:
+        - USB A
+        - USB B
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: software
+    attributes:
+      label: What do you use the SL 4 with?
+      multiple: true
+      options:
+        - Serato DJ Pro 2.5.5
+        - Other DJ software
+        - A DAW or other audio software
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Anything you noticed, good or bad, during the kit or in normal use. Name a control by the text printed on the SL 4 (for example "the SAMPLE RATE switch, on the back").
+  - type: checkboxes
+    id: read
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have looked at what I attach (plain text files), and it holds nothing I don't want public.
+          required: true

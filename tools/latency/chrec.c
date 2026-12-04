@@ -33,6 +33,7 @@ int main(int argc, char **argv) {
     if (argc < 4) { fprintf(stderr, "usage: chrec <device> <seconds> <out.wav>\n"); return 2; }
     AudioObjectID d = find(argv[1]);
     if (!d) { fprintf(stderr, "device not found\n"); return 1; }
+    stop_if_device_changes(d, "chrec");   // a replug or a rate change stops it (common.h)
     // Read the sample rate and allocate room for the requested time, 8 channels per frame.
     Float64 sr = 48000; UInt32 s = sizeof sr;
     AudioObjectPropertyAddress ra = { kAudioDevicePropertyNominalSampleRate, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMain };
@@ -45,7 +46,7 @@ int main(int argc, char **argv) {
     AudioDeviceIOProcID id = NULL;
     if (AudioDeviceCreateIOProcID(d, proc, NULL, &id)) { fprintf(stderr, "CreateIOProcID failed\n"); return 1; }
     AudioDeviceStart(d, id);
-    usleep((useconds_t)(secs * 1e6) + 300000);
+    run_for(secs + 0.3, "chrec");   // Ctrl-C stops early and writes what was captured (common.h)
     AudioDeviceStop(d, id);
     AudioDeviceDestroyIOProcID(d, id);
 

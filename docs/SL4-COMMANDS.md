@@ -197,8 +197,9 @@ as 3-byte messages (`ARM 0xa250`; read):
 - Note `0x60` = input P0.20 (On = high), sent on change (`0xaa50` end) and in the state dump. Read-only.
 - **No PHONO/CD report.** The application never sends any note other than `0x5C–0x60` and reads no
   other input that could be a switch (read: all `0xa108`/`0xa1ac` callers). The SL 4's PHONO/CD
-  switches are therefore not visible to software (inferred: purely analogue). On the box they are a
-  four-way DIP switch on the front panel, PHONO or CD (= line) for each deck. The panel's phono
+  switches are therefore not visible to software (inferred: purely analogue; on a box, no report of a type
+  the driver passes on follows a flip, open question 5). On the box they are a
+  four-way DIP switch on the front panel, PHONO (up) or CD (= line, down) for each deck [measured: photos of one box]. The panel's phono
   sensitivity, MIDI, record and effects controls belong to the Sixty-Eight and are hidden for the SL 4
   (`pane hideControlsForSLx 0x353d`).
 - **`RH_set_control_point` (`SL4Api 0x1f7e`) sends `F0 17 52 <1|2> F7` — the SL 4 application replies
@@ -227,8 +228,9 @@ the FX2 only while its enable bit is set (`0x36 [5]=1`).
   when a command arrives from that port and follows input P0.8 / P0.13 (inferred: each FX2's
   "configured" output, FX2 P0.7).
 - **`RH_usb_port_status_t` = `{int thisPort; int otherPort;}`**, ports numbered **1 and 2** (box index
-  0 → 1, 1 → 2), `otherPort` 0 = no second computer (read: `SL4Api 0x1e17`, `0x52ae`, `0x5355`). Which
-  index is the jack labelled "A" is not in the code (inferred: index 0 = A).
+  0 → 1, 1 → 2), `otherPort` 0 = no second computer (read: `SL4Api 0x1e17`, `0x52ae`, `0x5355`). The
+  box's two sockets are printed **"USB A"** and **"USB B"** [measured, Ben, 2026-12-04]. The one printed
+  USB B is index 1 [measured: `0x45`], so USB A is index 0 (inferred; not tested).
 - `RH_get_usb_port_status` sends `0x45`: `thisPort = [5] ? 2 : 1`, `otherPort = [6] ? (the other number)
   : 0`. On connect SL4Api sends `0x13`, then `0x45`, and feeds the reply through the same path, so the
   callback fires once at open (`HandleDeviceConnected 0x67fa`). A boot device (`0x13 [5] ≠ 0`) reports
@@ -875,10 +877,13 @@ Sixty-Eight loader `0x1009f4f86` does not fill; medium confidence):
 
 ## Open questions only hardware can answer
 
+Every open question, with how a test run answers it, is in `docs/OPEN-QUESTIONS.md`.
+
 1. What drives **ARM P0.29** (48/96 kHz)? **Answered:** the SAMPLE RATE switch on the back; `0x4A`
    answers 48000 or 96000 with it, and `0x4B` reports a flip (one box, firmware 1.02).
-2. Which USB jack is port index 0 (`thisPort` 1) — "A"? **Answered in part:** the jack labelled USB B
-   is index 1 (`0x45`); port A was not tested.
+2. Which USB socket is port index 0 (`thisPort` 1)? **Answered in part:** the sockets are printed "USB A"
+   and "USB B" [measured, Ben, 2026-12-04], and the one printed USB B is index 1 (`0x45`); USB A was not
+   tested.
 3. What is **P0.20** / note `0x60` (external power? audio power?) and does thru really default to on with
    it high and off with it low? (On a box powered from USB alone, with no DC supply: off.)
 4. Thru polarity on the real box: Note On `0x5C–0x5F` = analog thru (as Rane's panel labels it) and Note
@@ -886,7 +891,11 @@ Sixty-Eight loader `0x1009f4f86` does not fill; medium confidence):
    the one without a thru (aux)? Channel order of the 10 channels is not in the code. **Answered:** Note
    On = thru (each deck's THRU lamp on the front follows it), notes `0x5C`–`0x5F` = decks 1–4, and Aux,
    channels 9/10, has none (see "Channel order").
-5. Are the PHONO/CD switches really invisible to software (no report at all)?
+5. Are the PHONO/CD switches really invisible to software (no report at all)? **Answered for the
+   reports the driver passes on** [measured, 2026-12-04, firmware 1.02, USB B, direct, 48 kHz, Serato DJ
+   Pro 2.5.5 streaming]: the box sends no report the driver passes on when a deck's PHONO/CD switch
+   moves (`sl4panel watch`: the state dump, then nothing while all four decks' switches were flipped).
+   Unknown report types are dropped before the queue, so a report of a new type isn't ruled out.
 6. Does the box play USB audio with no `0x37` at all (expected: yes) and with `0x36` never sent?
    **Answered in part:** it plays with no `0x37` (the driver never sends it).
 7. Are the `0x40` confirmations really delivered to both computers, and does a thru change by one

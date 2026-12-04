@@ -368,6 +368,8 @@ centre pair), so record the setting with the results.
 
 ## Still open
 
+Every open question, with how a test run answers it, is in `docs/OPEN-QUESTIONS.md`.
+
 Checked in the first session with a box ("Results"): streaming at both rates, the channel order, thru
 polarity and deck order, the early read, latency, the rate switch (idle and mid-stream), sleep and
 replugs, `sl4dump` and `sl4flash --check`. Serato DJ Pro 2.5.5's timecode control (ABS, REL and THRU)

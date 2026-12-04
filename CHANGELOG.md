@@ -4,6 +4,30 @@ All notable changes to the Rane SL4 macOS ARM Driver project are documented in t
 
 ## [Unreleased]
 
+## [1.4.2]
+
+### Changed
+- The installer, its title, the Terminal commands (`Instalar-`, `Desinstalar-` and `Panel-Control-SL4.command`) and the instructions follow the Mac's language, in English or Spanish, as in the SL 2, SL 3 and Sixty-series drivers (`docs/LOCALISATION.md`). `README-INSTRUCTIONS.txt` is the English instructions, beside `LEEME-INSTRUCCIONES.txt`; the file names stay as they are.
+- The installer's Welcome pages and the instructions name the decks' input switches PHONO / CD, as printed on the SL 4.
+- `make package` runs `tools/check-package.sh`, which checks the package and the zip as the SL 2, SL 3 and Sixty-series drivers do (checks 1-9, 11 and 12 of their shared list): the payload, the versions, every binary's architectures, macOS and signature, the stub kext's version, the scripts, the tools and the zip, the installer's languages, hwtest's prompts and the one-line CHANGELOG.
+- `tools/check-package.sh` also checks the test kit: the zip holds it with its version stamped in and no firmware tool (check 6), its messages in both languages (check 8), and its prompts in the shared format (check 11).
+- `make hwtest` follows Ben's test design goals, as the SL 2's does: no list of the steps at the box and no Enter gate (the first step, the SAMPLE RATE switch, waits for someone to come); no step to unplug the loopback cable (a loop through it is harmless); each prompt leads with the instruction, naming the box's labels (the SAMPLE RATE switch on the back, the AUX sockets, the USB B socket), with its wait and step id on the next line; waits of 300 s; a step nobody does is SKIP, not FAIL, with the unplug and replug seen in the USB registry, so only what the driver does can fail; and a summary to paste, with each failure's reason, what wasn't tested and why, and the configuration.
+- `restartcheck.sh` says "not run" (exit 2) when there's no device or driver, rather than FAIL, and says it reads the rate once.
+- The latency tools stop, saying so (exit 3), if the device goes away or its rate changes while they run, rather than report nonsense after it. They report as they go: line-buffered output, progress every 10 s in a terminal, and a Ctrl-C that keeps the results so far, marked "cut short". `meters <device> <seconds> <every>` prints a line per interval.
+
+### Added
+- `make validate` (`tools/validate.sh`): a whole validation pass in one terminal window with one sudo prompt, as in the SL 2, SL 3 and Sixty-series drivers, with the loopback on AUX by default. It captures the driver's log itself, installs the debug build and then the release package, runs hwtest, checks the installed package against its payload and the round trip, ends with the steps at the box, and prints one summary to paste. hwtest also runs `sl4panel stream` through the loopback (the tone's input peak), and lists any report type from the box the driver doesn't know.
+- `make hwtest`'s steps at the box end with Deck 2's PHONO / CD switch to PHONO and back, seen on Deck 2's input while a silent stream keeps the deck off thru, or ended with Enter, and its BOX-02 line says whether the flip was seen and which report types the driver didn't know were logged during it.
+- The community test kit in the download: `Pruebas-Rane-SL4.command` (tests) checks the driver on a tester's SL 4, asks a few short questions in English or Spanish, and writes one zip of results on the Desktop; `Diagnostico-Rane-SL4.command` writes one diagnostic file. Neither keeps personal details or writes the box's firmware, and the kit plays only quiet tones (`docs/COMMUNITY-TESTING.md`).
+- `sl4panel stream [seconds] [1-4|aux]`: streams silence, or a quiet tone on one output, and prints each input's peak every second; it stops, saying so, if the SL 4 goes away or its rate changes.
+- The driver logs a report from the box of a type it doesn't know, once per type per connection, so a test can see whether a switch it doesn't follow (PHONO / CD) sends one.
+- GitHub issue forms: "SL 4 test results" (attach the kit's zip) and "Bug report" (attach the diagnostic).
+- `docs/OPEN-QUESTIONS.md`: every open question about the SL 4, one row each, with where it is used and how a test run answers it (automatic, a simple step, a special setup, unsafe, or none).
+- `sl4panel watch [seconds]`: the box's reports as they arrive, after a state dump, each with its time, bytes and meaning; a note or report type the SL 4 isn't known to send is marked.
+
+### Fixed
+- The Terminal tools in `/usr/local/bin` (`sl4panel`, `sl4dump`, `sl4flash`) are signed in both slices: the x86_64 slice was unsigned (the linker signs only arm64). Found by `check-package.sh`.
+
 ## [1.4.1] — 2026-12-04
 
 ### Changed

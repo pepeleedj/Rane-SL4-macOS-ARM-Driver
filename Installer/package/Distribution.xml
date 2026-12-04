@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <!-- The installer's distribution file; Installer/build-pkg.sh replaces @VERSION@. -->
 <installer-gui-script minSpecVersion="2">
-    <title>Rane SL 4 — Driver for macOS (Apple Silicon &amp; Intel)</title>
+    <!-- The title is a key: Installer shows its value from Localizable.strings in the resources' en.lproj or
+         es.lproj, the folder it picks for the user's language, as it does for the pages. -->
+    <title>DISTRIBUTION_TITLE</title>
     <organization>io.github.pepeleedj</organization>
     <domains enable_Anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
     <options customize="never" require-scripts="true" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>

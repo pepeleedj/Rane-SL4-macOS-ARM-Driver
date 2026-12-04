@@ -71,6 +71,7 @@ int main(int argc, char **argv) {
     // Find the device and read the arguments.
     AudioObjectID d = find(argv[1]);
     if (!d) { fprintf(stderr, "device not found\n"); return 1; }
+    stop_if_device_changes(d, "rtlat");   // a replug or a rate change stops it (common.h)
     g_out_ch = atoi(argv[2]); g_in_ch = atoi(argv[3]);
     g_nclicks = argc > 4 ? atoi(argv[4]) : 6; if (g_nclicks > MAXCLICK) g_nclicks = MAXCLICK;
 
@@ -97,7 +98,7 @@ int main(int argc, char **argv) {
     AudioDeviceIOProcID id = NULL;
     if (AudioDeviceCreateIOProcID(d, proc, NULL, &id)) { fprintf(stderr, "CreateIOProcID failed\n"); return 1; }
     AudioDeviceStart(d, id);
-    usleep((useconds_t)(secs * 1e6));
+    run_for(secs, "rtlat");   // Ctrl-C stops early and reports the clicks written so far (common.h)
     AudioDeviceStop(d, id);
     AudioDeviceDestroyIOProcID(d, id);
 

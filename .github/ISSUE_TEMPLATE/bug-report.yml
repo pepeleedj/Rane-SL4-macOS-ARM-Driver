@@ -1,0 +1,32 @@
+name: Bug report
+description: Something that doesn't work with the SL 4 driver.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For the test kit's results, use the "SL 4 test results" form instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Name a control by the text printed on the SL 4.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: The diagnostic
+      description: Double-click Diagnostico-Rane-SL4.command (in the download's Installer folder), then drag the file it writes to your Desktop into this box.
+  - type: input
+    id: software
+    attributes:
+      label: Which software were you using with the SL 4, and which version?
+  - type: checkboxes
+    id: read
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have looked at what I attach (a plain text file), and it holds nothing I don't want public.
+          required: true

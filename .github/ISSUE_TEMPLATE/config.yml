@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to test, and what each step finds out
+    url: https://github.com/pepeleedj/Rane-SL4-macOS-ARM-Driver/blob/main/docs/COMMUNITY-TESTING.md
+    about: Read this before testing with your SL 4.

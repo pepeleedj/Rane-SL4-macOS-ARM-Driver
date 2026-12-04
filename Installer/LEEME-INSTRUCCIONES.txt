@@ -4,15 +4,21 @@
             Instagram: @pepeleedj (instagram.com/pepeleedj/)
 ========================================================================
 
+English: see README-INSTRUCTIONS.txt, in this folder.
+
+Los comandos y el instalador están en español o en inglés, según el
+idioma del Mac (Ajustes del Sistema -> General -> Idioma y región).
+
+
 1. COMPATIBILIDAD
 -----------------
 - Procesadores: Cualquier Mac con procesador Apple Silicon de la serie M
-  (M1, M2, M3, M4 y sus variantes Pro, Max, Ultra), asi como Macs Intel.
-  Todos los binarios estan compilados como Universal (arm64 + x86_64).
+  (M1, M2, M3, M4 y sus variantes Pro, Max, Ultra), así como Macs Intel.
+  Todos los binarios están compilados como Universal (arm64 + x86_64).
 - Sistema Operativo: macOS 12 Monterey, macOS 13 Ventura, macOS 14 Sonoma,
   macOS 15 Sequoia y posteriores.
 - Compatibilidad con Serato DJ Pro y DAWs:
-  * Funciona nativamente con Serato DJ Pro 2.5.5 (ultima version de Serato
+  * Funciona nativamente con Serato DJ Pro 2.5.5 (última versión de Serato
     compatible con Rane SL4; versiones posteriores eliminaron el soporte de
     la SL4).
   * Incluye la app "SL 4 Control Panel" (en Aplicaciones, macOS 13 o
@@ -31,41 +37,47 @@
 
 2. CONTENIDO DE ESTA CARPETA
 ----------------------------
-- RaneSL4-macOS-Universal.pkg  -> Instalador grafico de macOS con el logo
-                                  y creditos de pepelee (@pepeleedj). Instala
-                                  automaticamente el driver CoreAudio, la
-                                  libreria SL4Api.framework para Serato DJ
+- RaneSL4-macOS-Universal.pkg  -> Instalador gráfico de macOS con el logo
+                                  y créditos de pepelee (@pepeleedj). Instala
+                                  automáticamente el driver CoreAudio, la
+                                  librería SL4Api.framework para Serato DJ
                                   Pro 2.5.5, la app SL 4 Control Panel y las
                                   utilidades sl4panel, sl4dump y sl4flash.
-- Instalar-Rane-SL4.command    -> Instalador automatico en 1 clic (elimina
+- Instalar-Rane-SL4.command    -> Instalador automático en 1 clic (elimina
                                   la cuarentena de Gatekeeper e instala todo).
 - Panel-Control-SL4.command    -> Abre la app SL 4 Control Panel (o muestra
                                   el estado de la Rane SL4 en Terminal).
 - Desinstalar-Rane-SL4.command -> Elimina el driver y sus componentes si
                                   deseas desinstalarlo.
+- Diagnostico-Rane-SL4.command -> Escribe un archivo de texto en tu
+                                  Escritorio, para adjuntarlo a un aviso
+                                  de error.
+- Pruebas-Rane-SL4.command     -> El kit de pruebas (sección 6).
+- LEEME-INSTRUCCIONES.txt      -> Estas instrucciones.
+- README-INSTRUCTIONS.txt      -> Estas instrucciones, en inglés.
 
 
-3. COMO INSTALARLO EN CUALQUIER MAC
+3. CÓMO INSTALARLO EN CUALQUIER MAC
 -----------------------------------
 Tienes dos formas de instalarlo (ambas instalan exactamente lo mismo y NO
 requieren reiniciar el ordenador):
 
-OPCION A (Recomendada y mas rapida):
+OPCIÓN A (Recomendada y más rápida):
 1. Haz doble clic en "Instalar-Rane-SL4.command".
    (Si macOS pregunta si deseas abrirlo, haz clic derecho -> Abrir).
-2. Escribe la contrasena de tu Mac cuando la pida en la ventana y pulsa ENTER.
-3. ¡Listo! El motor de audio se recargara solo y la Rane SL4 funcionara al
+2. Escribe la contraseña de tu Mac cuando la pida en la ventana y pulsa ENTER.
+3. ¡Listo! El motor de audio se recargará solo y la Rane SL4 funcionará al
    instante en Serato DJ Pro 2.5.5, en la app SL 4 Control Panel, y en
    cualquier software de audio (Ableton Live, Traktor, Logic Pro, etc.).
 
-OPCION B (Con el asistente grafico RaneSL4-macOS-Universal.pkg):
+OPCIÓN B (Con el asistente gráfico RaneSL4-macOS-Universal.pkg):
 1. Haz clic derecho sobre "RaneSL4-macOS-Universal.pkg" y selecciona "Abrir"
    para ver el asistente con el logo de PPLEE (@pepeleedj).
-2. Si macOS muestra un aviso de que el paquete no esta firmado por Apple:
+2. Si macOS muestra un aviso de que el paquete no está firmado por Apple:
    - Ve a "Ajustes del Sistema" -> "Privacidad y seguridad".
    - Baja hasta abajo y pulsa en "Abrir igualmente" junto al aviso de
      RaneSL4-macOS-Universal.pkg.
-3. Sigue los pasos del instalador e introduce tu contrasena.
+3. Sigue los pasos del instalador e introduce tu contraseña.
 
 * NOTA SI EL OTRO MAC BLOQUEA LOS ARCHIVOS COPIADOS POR PENDRIVE O DESCARGA:
   Si al copiar la carpeta a otro Mac te salta el aviso de seguridad de Apple,
@@ -77,18 +89,18 @@ OPCION B (Con el asistente grafico RaneSL4-macOS-Universal.pkg):
 
 4. USO CON SERATO DJ PRO 2.5.5
 ------------------------------
-- Descarga e instala Serato DJ Pro 2.5.5 (ultima version con soporte oficial
+- Descarga e instala Serato DJ Pro 2.5.5 (última versión con soporte oficial
   para Rane SL4).
 - En Macs con procesador M1/M2/M3/M4, si es la primera vez que abres una app
-  Intel como Serato DJ Pro 2.5.5, macOS te instalara Rosetta 2 en un clic si
-  aun no lo tenias instalado.
-- Conecta tu Rane SL4 por USB y abre Serato DJ Pro 2.5.5: detectara la
-  tarjeta al instante y activara los modos ABS / REL / INT y THRU.
+  Intel como Serato DJ Pro 2.5.5, macOS te instalará Rosetta 2 en un clic si
+  aún no lo tenías instalado.
+- Conecta tu Rane SL4 por USB y abre Serato DJ Pro 2.5.5: detectará la
+  tarjeta al instante y activará los modos ABS / REL / INT y THRU.
 
 
-5. COMO FUNCIONA EL DRIVER EN EL DIA A DIA
+5. CÓMO FUNCIONA EL DRIVER EN EL DÍA A DÍA
 ------------------------------------------
-- Conexion en caliente: Puedes enchufar y desenchufar la Rane SL4 por USB en
+- Conexión en caliente: Puedes enchufar y desenchufar la Rane SL4 por USB en
   cualquier momento.
 - Canales de Audio (10 Entradas / 10 Salidas a 24-bit / 48 o 96 kHz):
     * Canales 1 y 2: Deck 1
@@ -99,22 +111,40 @@ OPCION B (Con el asistente grafico RaneSL4-macOS-Universal.pkg):
 - Frecuencia de muestreo: la elige la propia SL4 (48 kHz o 96 kHz, con su
   interruptor SAMPLE RATE, en la parte trasera), no el ordenador. El driver
   la sigue sola: para cambiarla, cambia el interruptor en la SL4. No se puede cambiar desde
-  Configuracion de Audio MIDI ni desde la app. Si Serato DJ Pro 2.5.5 esta abierto al
-  cambiarla, deberia seguir el cambio y mostrar su aviso de frecuencia de muestreo; si no
-  lo hace, reinicialo.
+  Configuración de Audio MIDI ni desde la app. Si Serato DJ Pro 2.5.5 está abierto al
+  cambiarla, debería seguir el cambio y mostrar su aviso de frecuencia de muestreo; si no
+  lo hace, reinícialo.
 - App SL 4 Control Panel (en Aplicaciones):
     * Activa o desactiva Thru en cada plato (Decks 1-4; Aux no tiene
       Thru), muestra la frecuencia de muestreo de la SL4, el puerto USB de
-      la SL4 al que esta conectado este Mac, el volumen de salida y
+      la SL4 al que está conectado este Mac, el volumen de salida y
       medidores de nivel.
-    * La SL4 no informa de la posicion de sus selectores Phono / Line, asi
-      que no se muestran: revisalos en la propia SL4.
-- Volumen de salida: la SL4 no tiene control de volumen propio, asi que lo
-  aporta el driver (barra de menus, teclas de volumen y Configuracion de
+    * La SL4 no informa de la posición de sus selectores PHONO / CD, así
+      que no se muestran: revísalos en la propia SL4.
+- Volumen de salida: la SL4 no tiene control de volumen propio, así que lo
+  aporta el driver (barra de menús, teclas de volumen y Configuración de
   Audio MIDI). Afecta a todo lo que suena por la SL4, incluidos los platos
   de Serato: si suenan bajos, revisa el volumen de la SL4.
 
+
+6. AYUDAR A PROBAR EL DRIVER
+----------------------------
+El driver se ha probado con una sola SL4. Puedes ayudar ejecutando el kit
+de pruebas con la tuya (nunca antes de una actuación):
+1. Instala el driver (sección 3), conecta la SL4 y mantén bajos los
+   niveles de tu mezclador.
+2. Haz doble clic en "Pruebas-Rane-SL4.command". Comprueba el driver por
+   sí solo y después te hace unas preguntas cortas (pulsa ENTER sin
+   escribir nada para saltar una). Tarda unos 10 minutos.
+3. Al final aparece en tu Escritorio un zip con los resultados. Abre un
+   issue nuevo con el formulario "SL 4 test results", adjunta el zip y
+   envíalo:
+   https://github.com/pepeleedj/Rane-SL4-macOS-ARM-Driver/issues/new/choose
+Para un problema, "Diagnostico-Rane-SL4.command" escribe un archivo de
+texto en tu Escritorio: adjúntalo a un issue "Bug report". Ninguno de los
+dos guarda nombres, números de serie ni archivos personales.
+
 ========================================================================
-  Creditos: Idea original y proyecto por pepelee (PPLEE)
+  Créditos: Idea original y proyecto por pepelee (PPLEE)
   Instagram: https://www.instagram.com/pepeleedj/ (@pepeleedj)
 ========================================================================

@@ -40,7 +40,13 @@ make package        # build/RaneSL4-macOS-Universal.pkg and build/Rane-SL4-Insta
 ```
 
 `build-pkg.sh` builds everything from source (the release driver, no debug code), fills the version into
-the installer's pages, and draws the installer's background. Before committing the result, check it:
+the installer's pages, and draws the installer's background. `make package` then runs
+`tools/check-package.sh`, which checks the package and the zip (checks 1-9, 11 and 12, in the list the SL
+2, SL 3, SL 4 and Sixty-series drivers share: the payload against `Installer/package/payload.txt`, the
+versions, every binary's architectures, macOS and signature, the stub kext's version, the scripts, the
+tools and the zip, the installer's languages, `docs/LOCALISATION.md` section 6, hwtest's prompts and the
+one-line CHANGELOG) and prints PASS or FAIL for each. If the payload changes on purpose, update
+`payload.txt` in the same commit. Before committing the result, check it:
 
 ```
 pkgutil --expand-full build/RaneSL4-macOS-Universal.pkg /tmp/pkgcheck

@@ -510,6 +510,10 @@ static bool reply_refused(uint8_t op) { return op >= 0xFD; }
    which updates the status and is queued for clients. */
 static void hid_read(void);
 static IOReturn g_hid_read_err;   /* the last HID read error logged, so a repeating one logs once (logging only) */
+/* The report types of the box's own reports the driver doesn't know, seen since the HID pipe opened: each
+   is logged once (docs/OPEN-QUESTIONS.md, BOX-02). Set in hid_read's completions; cleared by usb_open_hid
+   before it queues the new pipe's first read. */
+static uint32_t g_unknown_reports[8];
 /* Queue the next read after ms, if the pipe is still the one it was for (not closed or replaced). */
 static void hid_read_later(IOUSBHostPipe *pipe, int ms) {
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)ms * NSEC_PER_MSEC), g_q, ^{
@@ -567,6 +571,18 @@ static void hid_read(void) {
             } else if (!reply && b[0] == SL4_REPORT_BRIDGE) {
                 /* A packet from the computer on the other port, for this computer's clients. */
                 unsol_push(b);
+            }
+            /* A report of the box's own (its IDs where a reply has its tag) of a type not known here:
+               not for clients. Logged once per type while the pipe is open, so a test can see whether
+               a control the driver doesn't follow (a PHONO / CD switch, say) sends one. */
+            else if (!reply && b[1] == 0x1C && b[2] == 0xC5 && b[3] == 0x00 && (b[4] == 0x0F || b[4] == 0x10)) {
+                uint32_t bit = 1u << (b[0] & 31);
+                if (!(g_unknown_reports[b[0] >> 5] & bit)) {
+                    g_unknown_reports[b[0] >> 5] |= bit;
+                    LOG("The box sent a report of a type the driver doesn't know: 0x%02x, "
+                        "%02x %02x %02x %02x %02x %02x %02x %02x (not passed on; logged once a type)",
+                        b[0], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12]);
+                }
             }
             /* Anything else is a reply that came after hid_cmd gave up: not for clients. */
         }
@@ -1965,6 +1981,7 @@ static bool usb_open_hid(bool idle_routing, bool *routed) {
     pthread_mutex_lock(&g_hout_mtx);
     g_hbuf_out = out;
     pthread_mutex_unlock(&g_hout_mtx);
+    memset(g_unknown_reports, 0, sizeof g_unknown_reports);   /* no read is queued on the new pipe yet */
     hid_read();
     if (idle_routing) {
         set_idle_routing();

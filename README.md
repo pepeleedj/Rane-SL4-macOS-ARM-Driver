@@ -16,8 +16,8 @@
 > ℹ️ **Tested on one SL 4** (firmware 1.02, on an Apple Silicon Mac) at 48 and 96 kHz: audio both ways,
 > thru, the channel order, the sample rate switch, latency, sleep and replugging, and Serato DJ Pro 2.5.5
 > (its decks, thru, all five outputs and timecode control). **Not yet tested:** the box's USB port A, two
-> computers on ports A and B at once, Intel Macs and firmware updates. If you try it, please report what works and
-> what doesn't (an issue with `sl4panel`'s output and the driver's log helps most).
+> computers on ports A and B at once, Intel Macs and firmware updates. If you have an SL 4, the test kit in the
+> download (`Pruebas-Rane-SL4.command`) checks it in about 10 minutes: see `docs/COMMUNITY-TESTING.md`.
 
 ---
 
@@ -67,8 +67,8 @@ When Apple transitioned to **Apple Silicon (M1 / M2 / M3 / M4)** and modern macO
 > sentidos, thru, el orden de los canales, el interruptor de frecuencia, la latencia, reposo y desconexión, y
 > Serato DJ Pro 2.5.5 (sus decks, el thru, las cinco salidas y el control por timecode). **Aún sin probar:** el
 > puerto USB A de la tarjeta, dos ordenadores a la vez en los puertos A y B, Macs Intel y la actualización
-> del firmware. Si lo
-> pruebas, cuéntanos qué funciona y qué no.
+> del firmware. Si tienes una SL 4, el kit de pruebas de la descarga (`Pruebas-Rane-SL4.command`) la
+> comprueba en unos 10 minutos: mira `docs/COMMUNITY-TESTING.md`.
 
 ### ¿Qué es este proyecto?
 Con la llegada de los procesadores **Apple Silicon (M1 / M2 / M3 / M4)** y los nuevos sistemas macOS, las míticas tarjetas **Rane SL 4** quedaron sin soporte oficial porque el driver original de Rane dependía de una extensión de kernel antigua (`SL4.10.9.kext`) para procesadores Intel.
