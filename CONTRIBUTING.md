@@ -50,9 +50,10 @@ make plugin DEBUG=1   # the debug driver (diagnostics and debug commands); also 
 make                  # everything, release build: driver, SL4Api, sl4panel, sl4dump, sl4flash, the control panel app
 make mixtest          # the driver's handling of the clients' mix, on the host
 make flashargstest    # sl4flash's argument rules; reads no image and touches no device
+make kittest          # the test kit's shared steps and validate's checks, with stand-ins; opens no app
 make package          # the installer package and zip, into build/, then tools/check-package.sh
 ```
-<!-- per-device: the host-side test targets (SL 2: flashargstest; SL 3: flashargstest flashimagetest;
+<!-- per-device: the host-side test targets (SL 2: flashargstest kittest; SL 3: flashargstest flashimagetest;
      Sixty: captest sixctest apisettest miditest midipushtest kittest sixstest simtest mixtest flashargstest
      usbmatchtest) and the list of what make builds -->
 
@@ -221,6 +222,11 @@ prompts.
 - A fix to the audio engine, connect and status handling or the client interfaces adds an entry to the bug
   catalogue in `docs/SL4-AUDIO-ENGINE.md`. <!-- per-device: engine doc -->
 - Comments, code and docs follow `AGENTS.md`, "Coding standards".
+- A reference from one file to another, in docs, comments and any other text in the repository, names the file
+  and a marker in it that a search finds: a heading, a bug catalogue entry, a function or key name, or a quoted
+  string. Never a line number (`file.m:<n>`, "line <n>", `#L<n>`): it goes stale when the file above it changes.
+  Commit messages and pull request descriptions are history, and keep what they have. `make package` checks
+  it (check-package, check 17).
 
 ## 9. Pull requests
 

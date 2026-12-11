@@ -140,24 +140,29 @@ loop_describe() {
 # of about +8 dB [inferred: PHONO not measured on the loop itself].
 LOOP_GAIN_RANGE="-3 3"              # the gain through the loopback on CD, in dB: lowest and highest
 # When the person is needed, with --loopback ("" = not yet timed): the minutes of automatic tests before the
-# steps at the box, in a release and a debug build; and how long the steps at the box take. Not yet timed with
-# this body: the SL 4's first validate run on it measures them.
-AT_BOX_AFTER_MIN_RELEASE=""
+# steps at the box, in a release and a debug build; and how long the steps at the box take. Measured in
+# build/validate-20261211-131157 (SL 4, from 96 kHz, 2026-12-11), its hwtest on the release package: 2.4 min of
+# automatic tests, then 115 s from the first change made at the box to the end of the last step. Its debug
+# hwtest ran without the steps at the box, so the debug build's isn't timed.
+AT_BOX_AFTER_MIN_RELEASE=2.4
 AT_BOX_AFTER_MIN_DEBUG=""
-AT_BOX_TAKES=""
+AT_BOX_TAKES="115 s"
 # The progress labels' times, each "<N> s" or "<N> min", "" = not yet timed; those run at each rate are one
-# rate's. Not yet timed with this body: the SL 4's first validate run on it measures them.
-T_RESTARTS=""                       # restarts, at one rate
-T_STALE=""                          # stale audio at stream start, at one rate
-T_DPTEST=""                         # glitch test idle and under memory load, at one rate
-T_IO_SIZES=""                       # IO buffer sizes, 7 sizes, at one rate
-T_VOLUME=""                         # output volume and mute
-T_PEAKS=""                          # input peaks: the panel's stream, 5 s
-T_PACKETS=""                        # capture packet sizes, at one rate
-T_EARLY=""                          # early capture read under a 20 ms stall, at one rate
-T_FAULTS=""                         # fault hooks: a USB stall, errored capture packets, at one rate
-T_STOPS=""                          # streams stopped under stress
-T_READS=""                          # 1000 status reads
+# rate's. Measured in build/validate-20261211-131157's hwtest timings (SL 4, 2026-12-11): its debug pass at
+# 96 kHz and its release pass at both rates. Where both ran a test the larger is taken: T_VOLUME's 29 s and 26 s,
+# the others within a second.
+# T_FWCHECK isn't timed: that run had no firmware images installed, so the flasher's check was a SKIP.
+T_RESTARTS="16 s"                   # restarts, at one rate
+T_STALE="10 s"                      # stale audio at stream start, at one rate
+T_DPTEST="74 s"                     # glitch test idle and under memory load, at one rate
+T_IO_SIZES="29 s"                   # IO buffer sizes, 7 sizes, at one rate
+T_VOLUME="29 s"                     # output volume and mute
+T_PEAKS="5 s"                       # input peaks: the panel's stream, 5 s
+T_PACKETS="5 s"                     # capture packet sizes, at one rate
+T_EARLY="13 s"                      # early capture read under a 20 ms stall, at one rate
+T_FAULTS="26 s"                     # fault hooks: a USB stall, errored capture packets, at one rate
+T_STOPS="78 s"                      # streams stopped under stress
+T_READS="3 min"                     # 1000 status reads
 T_FWCHECK=""                        # the flasher's check of the box's firmware
 T_RATETHRU=""                       # thru across a rate change mid-stream (not run on the SL 4: the box sets its rate)
 
@@ -476,6 +481,13 @@ restore_volume() {
 host_pid() { "$ROOT/tools/latency/driver-host.sh" "$DRIVER_BUNDLE" 2>/dev/null; }   # the driver host's pid, or nothing
 thru_count() { status | grep -cE "$THRU_RE"; }
 both_thru() { [ "$(thru_count)" = "$NDECKS_THRU" ]; }   # every deck with thru on it (none to check without thru)
+# restore_done: no thru restore pending, by the driver's log. The driver restores thru STOP_WAIT_MS (1 s) after
+# the last stream stops, and the status can't show one pending; so the last stream stop in the past 10 s, if
+# any, must have "Analogue thru restored" after it.
+restore_done() {
+    ! driver_log_since "$(date -v-10S '+%Y-%m-%d %H:%M:%S')" 'Streaming stopped|Analogue thru restored' | tail -1 |
+        grep -q 'Streaming stopped'
+}
 usb_count() { status | grep -cE "$USB_RE"; }
 all_usb() { [ "$(usb_count)" = "$NDECKS_THRU" ]; }       # every deck with thru on USB audio
 # The decks on thru, for a result's detail: "both decks on thru, " (or "all 4 ..."), or nothing without thru.
@@ -838,9 +850,14 @@ fi
 # thru between the two streams, and go back on thru once the wait has passed with nothing streaming.
 # The routing is read back throughout the two streams (the driver's status, as fast as the panel
 # answers), and the driver's log must show the one thru restore only after the second stream.
+# The restore from the stream before this test (the previous test's, stopped under STOP_WAIT_MS ago) would
+# count as a second one. So the test first waits for that restore, up to 3 s, and then counts the driver's
+# lines from its own first stream start: the log's times are read to the second, so a restore in the second
+# the window opens is still in it.
 if [ "$NDECKS_THRU" = 0 ]; then
     record SKIP "thru held across a stream restart" "the $DEV has no analogue thru"
 else
+WAIT_S=3 wait_until "the thru restore after the previous test's stream" restore_done
 start=$(now)
 samples="${TMPDIR:-/tmp}/$TAG-hwtest-routing.txt"; : > "$samples"
 "$B/chrec" "$DEV" 3 "${TMPDIR:-/tmp}/$TAG-hwtest-chrec.wav" >/dev/null 2>&1 &
@@ -853,7 +870,7 @@ wait $first
 kill $poll 2>/dev/null; wait $poll 2>/dev/null
 n=$(grep -c . "$samples"); on_thru=$(grep -vc '^0$' "$samples")
 WAIT_S=5 wait_until "both decks on thru after the wait" both_thru; back=$?
-restores=$(driver_log_since "$start" 'Streaming started|Streaming stopped|Analogue thru restored' | tail -n +1)
+restores=$(driver_log_since "$start" 'Streaming started|Streaming stopped|Analogue thru restored' | awk '/Streaming started/ { s = 1 } s')
 nrest=$(echo "$restores" | grep -c 'Analogue thru restored')
 lastline=$(echo "$restores" | tail -1)
 if [ "$n" -gt 0 ] && [ "$on_thru" = 0 ] && [ $back = 0 ] && [ "$nrest" = 1 ] && echo "$lastline" | grep -q 'Analogue thru restored'; then
@@ -1019,25 +1036,33 @@ else
         # The box's capture packet sizes (debug build): how many frames each microframe's packet carries. The
         # playback packet sizes are steered to match them (implicit feedback), so they must be the ones expected:
         # the rate's frames per microframe (8000 a second), both whole numbers around it where it isn't one (5
-        # and 6 at 44.1 kHz, 5.5125 on average); where it is one (6 at 48 kHz), that size, allowing the odd one
-        # either side where the box corrects its clock (seen on an SL 3: about 0.5%), up to 1% of them. No
-        # packet may be outside those sizes ("not live", cap_bytes_live; the stream's discarded first transfer
-        # isn't counted): the driver fills each with silence, an input dropout.
+        # and 6 at 44.1 kHz, 5.5125 on average); where it is one (6 at 48 kHz, 12 at 96 kHz), that size and the
+        # odd one either side, where the box corrects its clock against the bus's. Those corrections balance: the
+        # +1 packets less the -1 ones are the frames the box's clock gained on the bus's, which two crystals keep
+        # within a few hundred ppm. So the net may be at most 250 ppm of the stream's frames (seen: up to about
+        # 100, on an SL 2 at 48 kHz), and the odd ones at most 5% of the packets (seen: up to about 1%, balanced,
+        # on an SL 4 at 96 kHz); a one-sided or larger split is a fault. No packet may be outside those sizes
+        # ("not live", cap_bytes_live; the stream's discarded first transfer isn't counted): the driver fills
+        # each with silence, an input dropout.
         running "capture packet sizes, $r Hz $(about "$T_PACKETS")"
         start=$(now)
         "$B/sinetest" "$DEV" $LOOP_OUT $LOOP_IN 3 128 >/dev/null 2>&1
         line=$(driver_log_since "$start" 'DBG capture packet sizes' | head -1)
         h=$(echo "$line" | sed -E 's/.*\(frames:packets\): *//; s/ *\|.*//')
         odd=$(echo "$line" | sed -nE 's/.*\| not live: ([0-9]+).*/\1/p')
-        if [ "$odd" = 0 ] && awk -v h="$h" -v r="$r" 'BEGIN { f = r / 8000; n = split(h, kv, " ")
+        # split: where the rate's frames per microframe are whole, the odd ones' share and the net, for the result.
+        if [ "$odd" = 0 ] && split=$(awk -v h="$h" -v r="$r" 'BEGIN { f = r / 8000; n = split(h, kv, " ")
                 if (f != int(f)) { lo = int(f); exit !(n == 2 && kv[1] ~ ("^" lo ":[0-9]+$") && kv[2] ~ ("^" (lo + 1) ":[0-9]+$")) }
-                main = 0; other = 0
+                main = 0; minus = 0; plus = 0
                 for (i = 1; i <= n; i++) { split(kv[i], p, ":")
-                    if (p[1] == f) main += p[2]; else if (p[1] == f - 1 || p[1] == f + 1) other += p[2]; else exit 1 }
-                exit !(main > 0 && other <= (main + other) / 100) }'; then
-            record PASS "capture packet sizes" "$r Hz: ${h:-none}, not live ${odd:-?}"
+                    if (p[1] == f) main += p[2]; else if (p[1] == f - 1) minus += p[2]; else if (p[1] == f + 1) plus += p[2]; else exit 1 }
+                frames = main * f + minus * (f - 1) + plus * (f + 1); net = plus - minus; if (net < 0) net = -net
+                if (main == 0) exit 1
+                printf "; %.2f%% one frame off, net %d ppm", 100 * (minus + plus) / (main + minus + plus), 1e6 * net / frames
+                exit !(minus + plus <= (main + minus + plus) * 5 / 100 && net <= frames * 250 / 1e6) }'); then
+            record PASS "capture packet sizes" "$r Hz: ${h:-none}$split, not live ${odd:-?}"
         else
-            record FAIL "capture packet sizes" "$r Hz: ${h:-none}, not live ${odd:-?}"
+            record FAIL "capture packet sizes" "$r Hz: ${h:-none}${split:-}, not live ${odd:-?}"
         fi
         # The same stream's pad bytes (the low byte of each 32-bit capture sample, under the 24 bits of audio; the
         # tone makes the audio bytes non-zero): the box must write every one as 0. A device whose samples have no

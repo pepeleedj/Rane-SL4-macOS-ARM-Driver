@@ -159,3 +159,8 @@ Not localised; it is English. Doing it would be small but not trivial [read: the
 - 16: each file `tools/shared.txt` lists for the driver has the md5 its line gives (of the whole file, of what's
   outside its device block, or of its ui-lang snippet), and each device block sets the names its `keys` line
   gives. `tools/shared.txt` is the same in all four, so a shared file changes in all four with its line.
+- 17: no file git tracks cites a source or doc file by line number (`file.m:<n>`, `file.md:<n>-<m>`, `#L<n>`,
+  "`file.m`, line <n>", "lines <n>-<m> of `file.md`", "(:<n>)"), but `UPSTREAM.md` (or `docs/UPSTREAM.md`),
+  which quotes history; a reference names a heading, a bug catalogue entry, a function or key name, or a quoted
+  string instead. Its allowlist holds only test data, and a stand-in's citations must be found and its near
+  misses not.

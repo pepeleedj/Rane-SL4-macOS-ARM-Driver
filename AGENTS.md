@@ -164,6 +164,9 @@ the design:
   the client interfaces adds an entry to its bug catalogue (symptom → cause → fix → test → commit). A fix to
   the engine the SL 2 and SL 3 drivers share belongs in those drivers too.
 - When moving content between documents, move it verbatim and check nothing was lost.
+- A reference to another file, in a doc or a comment, names the file and a marker in it that a search finds (a
+  heading, a bug catalogue entry, a function or key name, a quoted string), never a line number, which goes
+  stale. Commit messages and pull request descriptions keep theirs. `make package` checks it (check 17).
 - Each CHANGELOG entry is one line, never hard-wrapped, including one ported from another driver; sub-bullets are one line each too. `grep -n '^  [^ -]' CHANGELOG.md` must print nothing.
 
 **Tools**

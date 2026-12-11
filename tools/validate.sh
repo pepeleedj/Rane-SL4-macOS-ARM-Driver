@@ -49,11 +49,13 @@ PANEL=./sl4panel                             # the status tool (make panel): "Dr
 export SL_LOOP_CH=${SL_LOOP_CH:-1}           # the looped-back channel, for hwtest and the latency scripts: 1 = Deck 1 L
 LOOPBACK="a cable from Deck 1's output L to Deck 1's input L, with Deck 1's PHONO / CD switch on CD"   # for the prologue
 # When the person is needed, in minutes from the run's start. Not yet timed with hwtest's shared body, which runs
-# the rate-dependent tests at both rates (once more after the SAMPLE RATE switch is set at the box): the SL 4's
-# first validate run on it measures them. The prologue rounds them (about_min); "": not yet timed.
-AT_BOX_AFTER_MIN=""
-AT_BOX_FOR_MIN=""
-RUN_MIN=""
+# the rate-dependent tests at both rates (once more after the SAMPLE RATE switch is set at the box). Measured in
+# build/validate-20261211-131157 (SL 4, from 96 kHz, 2026-12-11): the steps at the box from 9.4 min, for 1.9 min,
+# and the whole run 16.1 min, without the wait for someone to reach the box (7 s). The prologue rounds them
+# (about_min); "": not yet timed.
+AT_BOX_AFTER_MIN=9.4
+AT_BOX_FOR_MIN=1.9
+RUN_MIN=16.1
 RTLAT_ARGS=($SL_LOOP_CH $SL_LOOP_CH 20 64)   # rtlat's out channel, in channel, clicks and IO buffer
 RTLAT_REF="8.9 ms at 48 kHz (Deck 1), 7.2 ms at 96 kHz (AUX)"   # the round trip measured at that buffer, to compare with
 PRE_CHECKS=()                                # commands run first; any failure stops the run (none for the SL 4)

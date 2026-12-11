@@ -8,6 +8,8 @@ CFLAGS = -fobjc-arc -O2 -mmacosx-version-min=12.0 -DSL4_VERSION=\"$(VERSION)\"
 # make plugin DEBUG=1 builds the driver with its streaming diagnostics and its debug commands
 # (tools/latency/bin/sl4dbg: test hooks); make install DEBUG=1 also installs it
 PLUGIN_DEFS = $(if $(DEBUG),-DSL4_DEBUG=1)
+# the device's file-name prefix, as in tools/kit/<SLUG>kit.sh (make kittest)
+SLUG = sl4
 
 all: plugin api panel dump flash controlpanel
 
@@ -49,6 +51,11 @@ flash:
 flashargstest:
 	tools/firmware/test-sl4flash-args.sh
 	tools/firmware/test-rane-attached.sh
+
+# kittest: the shared test-kit code (the Serato step, the diagnostic's Serato list) and validate's Serato step and
+# driver-log check, with stand-ins: no box, no app opened, nothing installed (tools/kit/kittest.sh)
+kittest:
+	tools/kit/kittest.sh $(SLUG)
 
 # mixtest: what the driver does to the clients' mix (plugin/SL4Mix.h: data that isn't audio silenced,
 # the conversion to the box's samples), on the host: no box needed (tools/test-mix.c)
@@ -97,4 +104,4 @@ clean:
 	rm -f SL4Device SL4Api sl4panel sl4apitest sl4dump sl4flash
 	rm -rf tools/latency/bin "SL 4 Control Panel.app" build
 
-.PHONY: all plugin check-kernel-buffers check-txlists install api panel dump flash flashargstest mixtest controlpanel package apitest latency hwtest validate clean
+.PHONY: all plugin check-kernel-buffers check-txlists install api panel dump flash flashargstest mixtest controlpanel package apitest latency hwtest validate clean kittest

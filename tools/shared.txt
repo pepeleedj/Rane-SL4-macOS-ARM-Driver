@@ -16,7 +16,7 @@
 # The texts.
 CLAUDE.md                                          whole    59d2f4edd68a67bf38016d9a50329e52 all
 LICENSE                                            whole    1ebbd3e34237af26da5dc08a4e440464 all
-docs/LOCALISATION.md                               whole    49cbf926012b5929ca1c609aafa4aa85 all
+docs/LOCALISATION.md                               whole    f2448ebdc5c25b6df628c69ccf223e81 all
 docs/PHRASES.md                                    whole    ea43e3b258909a5ec13dc198677b0d9a all
 docs/TEST-DESIGN.md                                whole    b084a01a4c366308977a9b941cdaa406 all
 
@@ -42,10 +42,11 @@ Installer/Install.command                          ui-lang  eec7e761a545e0a3479b
 
 # The shared bodies, and the names each one's device block sets.
 tools/validate.sh                                  body     45605a69f31061a2fff68c90c3614232 all
-tools/hwtest.sh                                    body     b81a5a7c78883dd9e058ca4f98cd0243 all
-tools/kit/BOXkit.sh                                body     2c0352e99269acaf0ead2d2873926d34 sl2,sl3,sl4
+tools/hwtest.sh                                    body     20f1f50b01a44c731b9a97e8de187346 all
+tools/kit/BOXkit.sh                                body     f6c8905b211c4b0865e6b7be89729f0d sl2,sl3,sl4
 tools/kit/BOXdiag.sh                               body     f320393fe96ce4f0b23cc7478a1de71e sl2,sl3,sl4
+tools/kit/kittest.sh                               whole    9241e580c28789f0db5c6ef02e972ae0 sl2,sl3,sl4
 keys tools/validate.sh all AT_BOX_AFTER_MIN AT_BOX_FOR_MIN BOX BUNDLE DRIVER EXTRA_CHECKS LOOPBACK PANEL PKG_FILE PKG_ID PRE_CHECKS RESTORE RTLAT_ARGS RTLAT_REF RUN_MIN SERATO SUBSYS TOOLS USB_BOOT_BCD USB_FIRMWARE USB_ID
 keys tools/hwtest.sh all API_ARGS API_NAMES APITEST AT_BOX_AFTER_MIN_DEBUG AT_BOX_AFTER_MIN_RELEASE AT_BOX_TAKES BOX_RATE_FIELD DBG DEV dev_box_tests() dev_loop_tests() dev_phys_tests() DRIVER_BUNDLE FLASH_COMPARES FLASH_HINT FLASH_NOBOX FLASHER FW_NOT_RUNNING FW_RESTORE_HINT LIVE_READ LOG_ASSUMPTION LOG_DISCONNECT_STOP LOG_ROUTED LOG_TAG LOG_WOKE LOOP_CH loop_describe() LOOP_GAIN_RANGE MODEL NCH_IN NCH_OUT NDECKS_THRU NOT_TESTABLE_RE PAD_BYTE PANEL PANEL_STREAM RATE_CONTROL RATE_SWITCH RATE_SWITCH_WHERE RATES SUBSYS switch_back() switch_flip() switch_label() switch_name() switch_pos() SWITCH_POSITIONS SWITCHES_REPORTED T_DPTEST T_EARLY T_FAULTS T_FWCHECK T_IO_SIZES T_PACKETS T_PEAKS T_RATETHRU T_READS T_RESTARTS T_STALE T_STOPS T_VOLUME TAG THRU_RE UNIT USB_BOOT_BCD USB_FIRMWARE USB_ID USB_RE usb_socket() VOLUME
-keys tools/kit/BOXkit.sh sl2,sl3,sl4 BOX_NAME BOX_SLUG CONNECT_EN CONNECT_ES device_auto() device_config() device_guided() device_special() DRIVER_PLIST HOST_BUNDLE LOG_TAG NEEDS NO_BOX_STEPS NOT_ASKED PANEL Q_HOST Q_INSTALLER Q_MAC Q_PAD Q_STREAM Q_TONE Q_USB REPO SERIAL_ALL SUBSYS TONE_EN TONE_ES TONE_PAIR USB_BOOT_BCD USB_FIRMWARE USB_ID WAIT_S
+keys tools/kit/BOXkit.sh sl2,sl3,sl4 BOX_NAME BOX_SLUG CONNECT_EN CONNECT_ES device_auto() device_config() device_guided() device_special() DRIVER_PLIST HOST_BUNDLE LOG_TAG NEEDS NO_BOX_STEPS NOT_ASKED PANEL Q_HOST Q_INSTALLER Q_MAC Q_PAD Q_STREAM Q_TONE Q_USB REPO serato_check() SERATO_FRESH SERIAL_ALL SUBSYS TONE_EN TONE_ES TONE_PAIR USB_BOOT_BCD USB_FIRMWARE USB_ID WAIT_S
 keys tools/kit/BOXdiag.sh sl2,sl3,sl4 BOX_NAME BOX_SLUG DRIVER HOST_BUNDLE OURS PANEL_NAME RANES SERIAL_ALL SUBSYS USB_ID

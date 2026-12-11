@@ -754,7 +754,8 @@ validator below].
 
      A skipped section's length still counts toward progress.
    - Otherwise assert `len % 32 == 0` and `len % 256 == 0` (`!(embeddedLength % kWriteBlockSize)` and
-     `!(blockCount % kBlocksPerPage)`, source `SixtyEightApiState.mm` lines 0x2EE/0x2F4).
+     `!(blockCount % kBlocksPerPage)`; Rane's binary's assert strings name `SixtyEightApiState.mm`, at its lines 0x2EE
+     and 0x2F4).
    - Then for each 256-byte page: **post** blocks 0–6 (`0x14`, no wait) and **send** block 7 (`0x14`,
      wait for a reply with opcode 0x14). Blocks go in address order. Progress callback byte 0 =
      `bytesDone * 100 / size` [read 0x63e3–0x651e].
